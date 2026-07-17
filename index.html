@@ -1,1 +1,513 @@
- 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>СтройПрофи · строительная компания</title>
+  <!-- Подключение шрифтов Montserrat + Roboto через Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #222222;
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    h1, h2, h3, .logo, .nav-links a, .btn, .service-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Акцентный цвет — насыщенный терракотовый (можно заменить на #1e3a8a) */
+    :root {
+      --accent: #e07b39;
+      --accent-hover: #c46a2e;
+      --text-dark: #222222;
+      --text-soft: #4a4a4a;
+      --bg-light: #f9f9f9;
+      --border-light: #e0e0e0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ---------- Шапка ---------- */
+    .header {
+      background: #ffffff;
+      border-bottom: 1px solid #eeeeee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 15px 0;
+    }
+
+    .header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #222222;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #333333;
+    }
+
+    .nav-links a {
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- Общие секции ---------- */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #111111;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #555555;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    /* ---------- Герой / О компании ---------- */
+    .about-grid {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1 1 400px;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+      color: #3a3a3a;
+    }
+    .about-image {
+      flex: 1 1 400px;
+      background: #eaeaea;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      border-radius: 4px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+      margin-top: 10px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* ---------- Услуги ---------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #eeeeee;
+      border-radius: 6px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: box-shadow 0.2s;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    }
+    .service-icon {
+      background: #f3f3f3;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .service-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .service-card p {
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Портфолио ---------- */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .portfolio-item {
+      background: #eaeaea;
+      border-radius: 4px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-weight: 500;
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .portfolio-item:hover {
+      background: #dcdcdc;
+    }
+
+    /* ---------- Отзывы ---------- */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .review-card {
+      background: #fafafa;
+      border: 1px solid #f0f0f0;
+      padding: 25px;
+      border-radius: 8px;
+    }
+    .review-text {
+      font-style: italic;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .review-author {
+      font-weight: 600;
+      color: #111;
+    }
+
+    /* ---------- Контакты + часы ---------- */
+    .contacts-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      background: #f9f9f9;
+      padding: 40px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .contact-info {
+      flex: 1 1 280px;
+    }
+    .contact-info p {
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+    .contact-info strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #111;
+    }
+    .hours-box {
+      flex: 1 1 220px;
+    }
+    .hours-box h3 {
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+      color: #111;
+    }
+    .hours-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed #ddd;
+      color: #333;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .contact-link:hover {
+      color: #b85f1f;
+    }
+
+    /* ---------- Подвал ---------- */
+    .footer {
+      background: #f2f2f2;
+      padding: 25px 0;
+      font-size: 0.9rem;
+      color: #444;
+      margin-top: 30px;
+    }
+    .footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer a {
+      color: #222;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    .footer a:hover {
+      color: var(--accent);
+    }
+
+    /* ---------- Адаптивность ---------- */
+    @media (max-width: 768px) {
+      .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+      section {
+        padding: 50px 0;
+      }
+      .contacts-wrapper {
+        padding: 25px;
+      }
+      .footer .container {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+      .footer a {
+        margin-left: 0;
+        margin-right: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 1.5rem;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Шапка с логотипом и якорной навигацией -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">Строй<span>Профи</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">О компании</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#portfolio">Объекты</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Блок "О компании" -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">О компании</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p><strong>«СтройПрофи»</strong> — строительная компания с опытом более 12 лет. Мы выполняем полный цикл работ: от проектирования до сдачи объекта под ключ. Работаем по договору, соблюдаем сроки и гарантируем качество.</p>
+            <p>Собственный штат инженеров, прорабов и квалифицированных бригад. Используем современные материалы и технологии. Более 60 реализованных объектов в регионе.</p>
+            <a href="mailto:info@stroyprofi.ru?subject=Расчет%20стоимости%20строительства" class="btn">Рассчитать стоимость</a>
+          </div>
+          <div class="about-image">
+            [Фото бригады]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок "Услуги" -->
+    <section id="services" style="background: #fdfdfd;">
+      <div class="container">
+        <h2 class="section-title">Услуги</h2>
+        <p class="subtitle">Профессиональные решения для частного и коммерческого строительства.</p>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">🏗️</div>
+            <h3 class="service-title">Строительство домов</h3>
+            <p>Кирпичные, газобетонные, каркасные дома под ключ.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📐</div>
+            <h3 class="service-title">Проектирование</h3>
+            <p>Архитектурные и конструктивные разделы, согласование.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🛠️</div>
+            <h3 class="service-title">Ремонт и отделка</h3>
+            <p>Капитальный ремонт, чистовая отделка квартир и офисов.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🏢</div>
+            <h3 class="service-title">Коммерческие объекты</h3>
+            <p>Строительство складов, магазинов, ангаров.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок "Наши объекты" (портфолио) -->
+    <section id="portfolio">
+      <div class="container">
+        <h2 class="section-title">Наши объекты</h2>
+        <p class="subtitle">Реализованные проекты. Каждый объект — наша ответственность.</p>
+        <div class="portfolio-grid">
+          <div class="portfolio-item">[Фото объекта]</div>
+          <div class="portfolio-item">[Фото объекта]</div>
+          <div class="portfolio-item">[Фото объекта]</div>
+          <div class="portfolio-item">[Фото объекта]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок "Отзывы" -->
+    <section id="reviews" style="background: #fdfdfd;">
+      <div class="container">
+        <h2 class="section-title">Отзывы</h2>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <p class="review-text">«Обратились в СтройПрофи для строительства загородного дома. Бригада работала четко, сдали объект даже раньше срока. Рекомендую.»</p>
+            <div class="review-author">Алексей Д., частный заказчик</div>
+          </div>
+          <div class="review-card">
+            <p class="review-text">«Делали капитальный ремонт офиса. Все этапы согласовывали, чистота и порядок на площадке. Профессиональный подход.»</p>
+            <div class="review-author">ООО «ТехноГрад»</div>
+          </div>
+          <div class="review-card">
+            <p class="review-text">«Построили теплый склад за 4 месяца. Качественно, без скрытых платежей. Будем сотрудничать дальше.»</p>
+            <div class="review-author">ИП Ковалёв С.В.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок "Контакты" и "Часы работы" -->
+    <section id="contacts">
+      <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contacts-wrapper">
+          <div class="contact-info">
+            <p><strong>Телефон</strong> <a href="tel:+78121234567" class="contact-link">+7 (812) 123-45-67</a></p>
+            <p><strong>Почта</strong> <a href="mailto:info@stroyprofi.ru" class="contact-link">info@stroyprofi.ru</a></p>
+            <p><strong>Адрес</strong> г. Санкт-Петербург, ул. Строителей, д. 15, офис 302</p>
+          </div>
+          <div class="hours-box">
+            <h3>Часы работы</h3>
+            <ul class="hours-list">
+              <li>Пн–Пт: 09:00 – 19:00</li>
+              <li>Сб: 10:00 – 16:00</li>
+              <li>Вс: выходной</li>
+            </ul>
+            <p style="margin-top: 15px; color: #555;">Приём заявок — круглосуточно</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал: копирайт, телефон, почта -->
+  <footer class="footer">
+    <div class="container">
+      <div>© 2026 СтройПрофи. Все права защищены.</div>
+      <div>
+        <a href="tel:+78121234567">+7 (812) 123-45-67</a>
+        <a href="mailto:info@stroyprofi.ru">info@stroyprofi.ru</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
